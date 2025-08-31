@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 5 - Genie Speech</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      background: url('background.PNG') no-repeat center center/cover;
+      font-family: 'Comic Neue', cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scene {
+      width: 90%;
+      max-width: 1200px;
+      display: flex;
+      align-items: flex-start;
+      margin-top: 50px;
+    }
+
+    .character {
+      width: 600px; /* Bigger Genie */
+      height: auto;
+      margin-right: 15px; /* Bubble closer */
+      animation: float 2s infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-20px); }
+    }
+
+    /* Speech bubble with pointer */
+    .speech-bubble {
+      position: relative;
+      background: #ffe0b2; /* light yellow */
+      border-radius: 25px;
+      padding: 35px 40px;
+      font-size: 20px;
+      max-width: 650px;
+      line-height: 1.5;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      color: #000; /* black text */
+      font-family: 'Comic Neue', cursive;
+    }
+
+    /* Pointer integrated into bubble */
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: -25px; /* points to Genie */
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 15px 25px 15px 0;
+      border-color: transparent #ffe0b2 transparent transparent;
+    }
+
+    #yesBtn {
+      display: none; /* Hidden initially */
+      margin-top: 40px;
+      padding: 15px 50px;
+      font-size: 22px;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      background-color: #4CAF50;
+      color: white;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      background-color: #45a049;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!-- Genie Image -->
+    <img src="genie.png" alt="Genie" class="character">
+
+    <!-- Speech Bubble -->
+    <div class="speech-bubble" id="dialogue"></div>
+  </div>
+
+  <!-- Yes Button -->
+  <button id="yesBtn" onclick="goToPage6()">Yes</button>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const mainText = "Thanks for freeing me, Sophie! My friend Robo is in trouble because he cannot figure out the emotions in text. He does not know if words are happy, sad, or angry. I cannot move from here and I can only be out for a few minutes. Sophie, you are the only one who can help Robo understand the emotions in text and keep him out of trouble.";
+    const secondLine = "Will you also join Sophie's adventure to help Robo?";
+    const dialogueDiv = document.getElementById('dialogue');
+    const yesBtn = document.getElementById('yesBtn');
+    let i = 0;
+
+    function typeWriter() {
+      if (i < mainText.length) {
+        dialogueDiv.innerHTML += mainText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40); // typing speed
+      } else {
+        // After main text, add two line breaks then second line
+        dialogueDiv.innerHTML += "<br><br>" + secondLine;
+        // Show Yes button after second line
+        yesBtn.style.display = "block";
+      }
+    }
+
+    window.onload = typeWriter;
+
+    function goToPage6() {
+      window.location.href = "page6.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page 7 — Sentences & Emotions</title>
+  <style>
+    :root{
+      --card-bg: #fff8e6;
+      --shadow: 0 10px 24px rgba(0,0,0,0.18);
+      --accent: #e85d04;
+      --fun-bg: #fff;
+    }
+    html,body{height:100%;margin:0;font-family:"Comic Sans MS",cursive,sans-serif;color:#222}
+    body{
+      background: url('background.PNG') no-repeat center center/cover;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:94%;
+      max-width:1100px;
+      display:flex;
+      gap:22px;
+      align-items:flex-start;
+    }
+
+    /* Left: content card */
+    .card{
+      flex:1;
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:26px 28px;
+      box-shadow:var(--shadow);
+    }
+    .heading{
+      margin:0 0 8px 0;
+      font-size:34px;
+      color:var(--accent);
+    }
+    .sub{
+      margin:0 0 20px 0;
+      font-size:18px;
+      line-height:1.5;
+    }
+
+    .examples{
+      margin-top:6px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .example{
+      background:#ffffff;
+      border-radius:12px;
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 6px 14px rgba(0,0,0,0.08);
+      font-size:18px;
+    }
+    .example .text{max-width:85%;}
+    .example .emoji{font-size:28px;margin-left:12px}
+
+    /* Right: robo column */
+    .side{
+      width:300px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+    }
+    .robo{
+      width:220px;
+      max-width:86%;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+    @keyframes float{ from{transform:translateY(0)} to{transform:translateY(-10px)} }
+
+    /* Fun fact popup */
+    .fun-btn{
+      background:#ffd166;
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:bold;
+      box-shadow:0 6px 14px rgba(0,0,0,0.12);
+    }
+    .fun-popup{
+      position:relative;
+      width:260px;
+      background:var(--fun-bg);
+      border-radius:12px;
+      padding:12px 14px;
+      box-shadow:0 12px 26px rgba(0,0,0,0.20);
+      text-align:left;
+      font-size:14px;
+      display:none;
+      margin-top:6px;
+    }
+    .fun-popup.visible{ display:block; animation:pop .34s ease; }
+    @keyframes pop{ from{opacity:0; transform:translateY(6px) scale(.96)} to{opacity:1; transform:translateY(0) scale(1)}}
+
+    /* sparkle */
+    .sparkle{
+      display:inline-block;
+      margin-right:8px;
+      transform-origin:center;
+      animation:twinkle 900ms linear infinite;
+      font-size:18px;
+    }
+    @keyframes twinkle{
+      0%{ transform: scale(.9) rotate(0); opacity:0.7 }
+      50%{ transform: scale(1.15) rotate(10deg); opacity:1 }
+      100%{ transform: scale(.9) rotate(0); opacity:0.7 }
+    }
+
+    /* pointer triangle from popup to robo */
+    .fun-popup::before{
+      content:''; position:absolute; left:20px; top:-10px; width:0;height:0;
+      border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:10px solid var(--fun-bg);
+    }
+
+    /* next button row */
+    .next-row{
+      width:94%;
+      max-width:1100px;
+      display:flex;
+      justify-content:flex-end;
+      margin-top:18px;
+    }
+    .next-btn{
+      background:#1e88e5;
+      color:white;
+      border:none;
+      padding:12px 22px;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(30,136,229,0.25);
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{flex-direction:column;align-items:center}
+      .side{width:80%}
+      .robo{width:200px}
+      .fun-popup{width:92%}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" role="main">
+    <section class="card" aria-labelledby="pg7-title">
+      <h1 id="pg7-title" class="heading">Now that we've learnt about emojis, let's learn about sentences</h1>
+      <p class="sub">When we read a sentence, it can show how someone feels. Here are some short examples , each ends with an emoji so the feeling is clear.</p>
+
+      <div class="examples" aria-live="polite">
+        <div class="example"><div class="text">I got ice cream today!</div><div class="emoji" aria-hidden="true">😀</div></div>
+        <div class="example"><div class="text">I lost my pencil.</div><div class="emoji" aria-hidden="true">😢</div></div>
+        <div class="example"><div class="text">That's not fair!</div><div class="emoji" aria-hidden="true">😡</div></div>
+        <div class="example"><div class="text">It is a sunny day.</div><div class="emoji" aria-hidden="true">😐</div></div>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="Fun fact and Robo">
+      <button class="fun-btn" id="funBtn" aria-expanded="false" aria-controls="funPopup">Show Fun Fact ✨</button>
+
+      <div id="funPopup" class="fun-popup" role="dialog" aria-hidden="true" aria-label="Fun fact">
+        <span class="sparkle" aria-hidden="true">✨</span>
+        <strong>Fun Fact:</strong>
+        <div style="margin-top:6px;font-size:14px;">
+          Sentiment Analysis is used in apps to check if people like a movie, game, or even ice cream flavours! 🍦
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="next-row">
+    <button class="next-btn" onclick="location.href='page8.html'">Next </button>
+  </div>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // toggle fun fact popup
+    (function(){
+      const funBtn = document.getElementById('funBtn');
+      const popup = document.getElementById('funPopup');
+
+      funBtn.addEventListener('click', () => {
+        const visible = popup.classList.toggle('visible');
+        popup.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        funBtn.setAttribute('aria-expanded', visible ? 'true' : 'false');
+        // auto-hide after 6s
+        if(visible){
+          clearTimeout(popup._hideTimer);
+          popup._hideTimer = setTimeout(()=>{
+            popup.classList.remove('visible');
+            popup.setAttribute('aria-hidden','true');
+            funBtn.setAttribute('aria-expanded','false');
+          }, 6000);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

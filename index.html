@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sophie's Quest to Sentimental Analysis</title> 
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url('background.PNG') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h1 {
+      font-size: 65px;
+      font-weight: bold;
+      text-transform: capitalize;
+      color: #ffcc00;
+      letter-spacing: 3px;
+      text-align: center;
+      text-shadow: 
+        -3px -3px 0 #000,  
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         6px  6px 0 #e63946;
+      margin-bottom: 50px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .start-btn {
+      font-size: 24px;
+      padding: 15px 40px;
+      background: #ff4500;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.1);
+      background: #ff6347;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sophie's Quest To Sentimental Analysis</h1>
+  <button class="start-btn" onclick="goToPage2()">Start</button>
+
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function goToPage2() {
+      window.location.href = "page2.html"; // Navigate to Page 2
+    }
+  </script>
+</body>
+</html>

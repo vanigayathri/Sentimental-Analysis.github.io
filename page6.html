@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page 6 — What is Sentiment Analysis?</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      width:100vw;
+      background: url('background.PNG') no-repeat center center/cover;
+      font-family:"Comic Sans MS", cursive, sans-serif;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:#222;
+    }
+
+    .wrap{
+      width:92%;
+      max-width:1200px;
+      display:flex;
+      align-items:flex-start;
+      gap:24px;
+    }
+
+    /* Big Genie on the left */
+    .genie{
+      width:520px;
+      max-width:35vw;
+      height:auto;
+      animation: float 2.5s ease-in-out infinite alternate;
+      flex-shrink:0;
+    }
+    @keyframes float{
+      from{ transform:translateY(0); }
+      to{ transform:translateY(-14px); }
+    }
+
+    /* Info card (no typing animation) */
+    .card{
+      background:#fff7cc;              /* soft light yellow */
+      border-radius:24px;
+      padding:28px 30px;
+      box-shadow:0 10px 28px rgba(0,0,0,0.25);
+      flex:1;
+    }
+
+    .title{
+      font-size:42px;
+      margin:0 0 12px 0;
+      color:#e85d04;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.7);
+    }
+
+    .lead{
+      font-size:20px;
+      line-height:1.55;
+      margin:0 0 18px 0;
+    }
+
+    .hint{
+      font-size:18px;
+      opacity:0.9;
+      margin:0 0 18px 0;
+    }
+
+    /* Emoji row (labels shown, not a task) */
+    .emoji-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap:16px;
+      margin-top:12px;
+    }
+
+    .emoji-card{
+      background:#ffffff;
+      border-radius:18px;
+      padding:16px 12px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.12);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      transition: transform .2s ease;
+    }
+    .emoji-card:hover{ transform: translateY(-4px) scale(1.03); }
+
+    .emoji{
+      font-size:56px;
+      line-height:1;
+      margin-bottom:10px;
+    }
+
+    .label{
+      font-size:16px;
+      text-align:center;
+    }
+    .tag{
+      display:inline-block;
+      font-weight:bold;
+      padding:2px 10px;
+      border-radius:999px;
+      margin-bottom:6px;
+    }
+    .pos{ background:#d3f9d8; color:#127c2f; }     /* Positive */
+    .neg{ background:#ffd6d6; color:#b00020; }     /* Negative */
+    .neu{ background:#e7e7ff; color:#2d2a8c; }     /* Neutral */
+
+    /* Next button */
+    .next-row{
+      width:92%;
+      max-width:1200px;
+      display:flex;
+      justify-content:flex-end;
+      margin-top:22px;
+    }
+    .next-btn{
+      background:#1e88e5;
+      color:#fff;
+      border:none;
+      border-radius:14px;
+      padding:14px 28px;
+      font-size:20px;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(30,136,229,0.35);
+      transition: transform .2s, background .2s;
+    }
+    .next-btn:hover{
+      transform: translateY(-2px);
+      background:#166fbf;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .wrap{ flex-direction:column; align-items:center; }
+      .genie{ max-width:60vw; }
+      .emoji-grid{ grid-template-columns: repeat(2, minmax(120px,1fr)); }
+      .title{ font-size:34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <img src="genie.png" alt="Genie teacher" class="genie"/>
+
+    <section class="card" aria-labelledby="sa-title">
+      <h1 id="sa-title" class="title">What is Sentiment Analysis?</h1>
+
+      <p class="lead">
+        Sentiment Analysis means finding the feeling behind a message.
+        We look for clues to tell if something feels <strong>positive</strong>, <strong>negative</strong>, or <strong>neutral</strong>.
+      </p>
+
+      <p class="hint">
+        To start, let’s look at <strong>emojis</strong>. Emojis are tiny pictures that show feelings at a glance.
+        Here are some common ones and the sentiment they match.
+      </p>
+
+      <!-- Emojis with clear labels (no task) -->
+      <div class="emoji-grid" aria-label="Emoji examples with their sentiments">
+        <div class="emoji-card" aria-label="Happy Positive">
+          <div class="emoji">😀</div>
+          <div class="label">
+            <div class="tag pos">Positive</div><br/>Happy
+          </div>
+        </div>
+
+        <div class="emoji-card" aria-label="Sad Negative">
+          <div class="emoji">😢</div>
+          <div class="label">
+            <div class="tag neg">Negative</div><br/>Sad
+          </div>
+        </div>
+
+        <div class="emoji-card" aria-label="Angry Negative">
+          <div class="emoji">😡</div>
+          <div class="label">
+            <div class="tag neg">Negative</div><br/>Angry
+          </div>
+        </div>
+
+        <div class="emoji-card" aria-label="Neutral">
+          <div class="emoji">😐</div>
+          <div class="label">
+            <div class="tag neu">Neutral</div><br/>Calm / Okay
+          </div>
+        </div>
+      </div>
+
+      <p class="hint" style="margin-top:18px;">
+        Next, we will see how single <strong>words</strong> and short <strong>sentences</strong> can show these same feelings.
+      </p>
+    </section>
+  </div>
+
+  <div class="next-row">
+    <button class="next-btn" onclick="window.location.href='page7.html'">Next</button>
+  </div>
+
+</body>
+</html>

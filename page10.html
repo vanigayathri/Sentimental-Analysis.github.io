@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentiment Slider Quiz</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  body {
+    background: url('background.png') no-repeat center center/cover;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 2px 2px 8px black;
+    margin-bottom: 40px;
+  }
+  #quiz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px; /* more spacing between cards */
+  }
+  .sentence-card {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+  }
+  .sentence {
+    font-size: 18px;
+    margin-bottom: 15px;
+    min-height: 50px;
+  }
+  .slider {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .slider button {
+    flex: 1;
+    padding: 12px;
+    margin: 0 3px;
+    border: none;
+    background: #666;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+  .slider button:hover {
+    background: #888;
+  }
+  .slider button.correct {
+    background: green !important;
+  }
+  .slider button.wrong {
+    background: red !important;
+  }
+  #finalMessage {
+    display: none;
+    font-size: 26px;
+    font-weight: bold;
+    color: #00ffcc;
+    margin-top: 40px;
+    text-shadow: 2px 2px 5px black;
+  }
+  canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎯 Select one according to the emotion 🎯</h1>
+
+<div id="quiz"></div>
+<div id="finalMessage">🎉 Congratulations, you helped Robo learn Sentimental Analysis! 🎉</div>
+<canvas id="confetti"></canvas>
+
+<script>
+const sentences = [
+  { text: "I love this movie!", answer: "Positive" },
+  { text: "It was okay, nothing special.", answer: "Neutral" },
+  { text: "I really dislike this food.", answer: "Negative" },
+  { text: "This is the best day ever!", answer: "Positive" },
+  { text: "I don't know what to feel.", answer: "Neutral" },
+  { text: "The service was terrible.", answer: "Negative" }
+];
+
+const quiz = document.getElementById("quiz");
+
+// Create sentence cards
+sentences.forEach((s) => {
+  const card = document.createElement("div");
+  card.className = "sentence-card";
+  card.innerHTML = `
+    <div class="sentence">${s.text}</div>
+    <div class="slider" data-answer="${s.answer}">
+      <button>Positive</button>
+      <button>Neutral</button>
+      <button>Negative</button>
+    </div>
+  `;
+  quiz.appendChild(card);
+});
+
+// Check if all correct
+function checkAllCorrect() {
+  return [...document.querySelectorAll(".slider")].every(slider =>
+    [...slider.children].some(btn => btn.classList.contains("correct"))
+  );
+}
+
+// Add click events
+document.querySelectorAll(".slider button").forEach(button => {
+  button.addEventListener("click", function () {
+    const slider = this.parentElement;
+    const correct = slider.dataset.answer;
+
+    if (this.textContent === correct) {
+      this.classList.add("correct");
+      slider.querySelectorAll("button").forEach(b => {
+        if (b !== this) b.disabled = true;
+      });
+      this.classList.remove("wrong");
+      if (checkAllCorrect()) launchConfetti();
+    } else {
+      this.classList.add("wrong");
+      setTimeout(() => this.classList.remove("wrong"), 800);
+    }
+  });
+});
+
+// 🎉 Confetti effect
+function launchConfetti() {
+  const finalMessage = document.getElementById("finalMessage");
+  finalMessage.style.display = "block";
+
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.style.display = "block";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confetti = Array.from({length: 300}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 6 + 4,
+    d: Math.random() * 10 + 5,
+    color: `hsl(${Math.random()*360},100%,50%)`
+  }));
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI*2, false);
+      ctx.fillStyle = c.color;
+      ctx.fill();
+    });
+    update();
+  }
+
+  function update() {
+    confetti.forEach(c => {
+      c.y += c.d;
+      if (c.y > canvas.height) c.y = -10;
+    });
+  }
+
+  setInterval(draw, 20);
+}
+</script>
+
+</body>
+</html>

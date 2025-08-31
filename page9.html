@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emoji Drag & Drop - Page 9</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: url('background.PNG') no-repeat center center/cover;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: orange;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px black;
+    }
+    h2 {
+      color: white;
+      font-size: 20px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px black;
+    }
+    .container {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .dropzone {
+      width: 150px;
+      height: 200px;
+      border: 3px dashed white;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .label {
+      position: absolute;
+      top: 5px;
+      font-weight: bold;
+      color: white;
+    }
+    .fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: rgba(0, 255, 0, 0.5);
+      transition: height 0.3s;
+      z-index: 0;
+    }
+    .emoji {
+      font-size: 40px;
+      cursor: grab;
+      margin: 10px;
+      z-index: 1;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: yellow;
+      text-align: center;
+      display: none;
+      animation: glow 1.5s infinite alternate;
+    }
+    #tryAgain {
+      margin-top: 15px;
+      font-size: 18px;
+      color: white;
+      font-weight: bold;
+      display: none;
+      text-align: center;
+      text-shadow: 1px 1px 3px red;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px gold; }
+      to { text-shadow: 0 0 25px orange; }
+    }
+    .next-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .next-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 Help Robo Understand Emojis & Emotions!</h1>
+  <h2>👉 Drag and drop the emojis into the correct boxes</h2>
+
+  <div id="emojiBank">
+    <span class="emoji" draggable="true" data-type="positive">😊</span>
+    <span class="emoji" draggable="true" data-type="positive">😂</span>
+    <span class="emoji" draggable="true" data-type="negative">😡</span>
+    <span class="emoji" draggable="true" data-type="negative">😢</span>
+    <span class="emoji" draggable="true" data-type="neutral">😐</span>
+    <span class="emoji" draggable="true" data-type="neutral">😶</span>
+  </div>
+
+  <div class="container">
+    <div class="dropzone" data-accept="positive">
+      <div class="fill"></div>
+      <span class="label">Positive</span>
+    </div>
+    <div class="dropzone" data-accept="negative">
+      <div class="fill"></div>
+      <span class="label">Negative</span>
+    </div>
+    <div class="dropzone" data-accept="neutral">
+      <div class="fill"></div>
+      <span class="label">Neutral</span>
+    </div>
+  </div>
+
+  <div id="tryAgain">❌ Try Again! Place the emoji in the correct box.</div>
+
+  <div id="message">Great! You completed this challenge. Another one awaits to help Robo understand emotions better!</div>
+
+  <button class="next-btn" onclick="window.location.href='page10.html'">Next ➡</button>
+
+  <script>
+    const emojis = document.querySelectorAll('.emoji');
+    const dropzones = document.querySelectorAll('.dropzone');
+    const message = document.getElementById('message');
+    const tryAgain = document.getElementById('tryAgain');
+    let placed = { positive: 0, negative: 0, neutral: 0 };
+    let totalPlaced = 0;
+
+    emojis.forEach(emoji => {
+      emoji.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('type', emoji.dataset.type);
+        e.dataTransfer.setData('id', emoji.innerText); 
+      });
+    });
+
+    dropzones.forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+      });
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        const type = e.dataTransfer.getData('type');
+        const accept = zone.dataset.accept;
+
+        if (type === accept) {
+          tryAgain.style.display = "none"; // hide error
+          placed[type]++;
+          totalPlaced++;
+
+          // fill 50% for first, 100% for second
+          let fill = zone.querySelector('.fill');
+          if (placed[type] === 1) {
+            fill.style.height = "50%";
+          } else if (placed[type] === 2) {
+            fill.style.height = "100%";
+          }
+
+          // remove emoji from bank
+          const draggedEmoji = [...document.querySelectorAll('.emoji')]
+            .find(el => el.dataset.type === type);
+          if (draggedEmoji) draggedEmoji.remove();
+
+          // check completion
+          if (totalPlaced === 6) {
+            message.style.display = "block";
+          }
+        } else {
+          tryAgain.style.display = "block";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
